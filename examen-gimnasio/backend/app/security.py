@@ -11,3 +11,9 @@ def verificar_api_key(x_api_key: Annotated[str | None, Header()] = None) -> None
     esperada = obtener_api_key()
     # TODO C3
     #     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=...)
+    """x_api_key es None (no llega la cabecera);
+        las dos claves no coinciden."""
+    if esperada is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Nno se puedo obtener la api")
+    if x_api_key is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Nno se puedo obtener la api")
